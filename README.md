@@ -10,7 +10,7 @@ Every building, logo animation and scene is modeled here. Generic props (trees, 
 
 | # | Project | Status |
 |---|---------|--------|
-| 01 | [HBZ logo intro and end screen](projects/01-logo-intro/README.md) | Not started: needs the vector logo |
+| 01 | [HBZ logo intro and end screen](projects/01-logo-intro/README.md) | Done |
 | 02 | [First building: exterior aerial orbit](projects/02-building-exterior/README.md) | Not started |
 
 To start a new video, copy [`projects/_template`](projects/_template/README.md) to `projects/NN-short-name/` and fill in its brief.

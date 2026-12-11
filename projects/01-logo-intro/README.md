@@ -1,37 +1,48 @@
 # 01 – HBZ logo intro and end screen
 
-A reusable logo animation for the start and end of every HBZ video.
+Reusable opening and closing for every HBZ video, at 9:16, 1080 × 1920 and 30 fps to match the other HBZ Reels and Shorts.
 
-## Brief
+**Status:** done. Final videos are in `D:\HBZ Constructions\Video Creation - Claude\Final Output\`:
 
-- **Goal:** a premium, recognizable opening for all HBZ videos
-- **Length:** intro 3 s, end screen 4–5 s
-- **Formats:** 16:9, 9:16 and 1:1, with a transparent-background version for overlays
-- **Style:** see [the brand guide](../../assets/branding/README.md)
+| File | Length | What happens |
+|------|--------|--------------|
+| `HBZ Logo Intro (9x16).mp4` | 3.5 s | Gold outlines draw the two buildings, the logo disc settles in with a slight 3D tilt, the lettering is revealed and a gold glint sweeps across "HBZ" |
+| `HBZ End Screen (9x16).mp4` | 6 s | House photo rises in, then logo, "Talk to HBZ.", the four services, the phone number and "Calicut, Kerala" animate in, with a final gold glint |
 
-## Shots
+Both have a silent audio track so they drop straight into an editor. Add music or a voiceover there.
 
-| # | Shot | Length | Notes |
-|---|------|--------|-------|
-| 1 | Building outline draws in on warm white | 1.5 s | Thin gold lines trace the two building shapes |
-| 2 | "HBZ" letters rise into place | 1 s | Black letters, soft shadow |
-| 3 | Gold glint across the letters, "CONSTRUCTIONS" fades in | 0.5–1 s | Hold on the full logo |
-| 4 | End screen | 4–5 s | Logo, website, phone number, "Build with HBZ" |
+The end screen is based on the earlier End Card, **without "Hidden, but essential."**
 
-## Steps in Blender
+## How it's made
 
-1. Get the vector logo (`hbz-logo.svg`) and import it: **File → Import → Scalable Vector Graphics**.
-2. Give the letters depth: select the curves and set **Extrude** in **Object Data Properties**.
-3. Materials: matte black for the letters, metallic gold (Metallic 1.0, Roughness about 0.25) for the accent lines.
-4. Make the outline draw in: set the outline curves' **Fill Mode** to None, give them a small **Bevel Depth**, then animate **Start & End Mapping → End** from 0 to 1.
-5. Animate the letters' position and the light for the gold glint.
-6. Render to PNG frames with a transparent background (**Render Properties → Film → Transparent**).
+There's no Blender: the laptop's graphics are too weak for practical rendering. The animations are a web page rendered frame by frame:
 
-## Checklist
+- `scenes/index.html`: both scenes as HTML and CSS animations (`?scene=intro` or `?scene=end`)
+- `scenes/render.mjs`: opens the page in headless Edge, steps through it frame by frame and saves PNGs
+- `scenes/assets/`: the logo disc and letter mask cut from `Logo.jpeg`, and the house photo from the earlier End Card
 
-- [ ] Vector logo received from the designer
-- [ ] Logo imported and extruded
-- [ ] Outline draw-in animated
-- [ ] Letters and gold glint animated
-- [ ] End screen with contact details
-- [ ] Rendered in 16:9, 9:16 and 1:1, plus a transparent version
+## Changing and re-rendering
+
+Edit the text, phone number or timing in `scenes/index.html`, then run these from `projects/01-logo-intro/scenes`:
+
+```bash
+node render.mjs --scene intro --duration 3.5 --out ../renders/intro
+node render.mjs --scene end   --duration 6   --out ../renders/end
+```
+
+Check a single frame first with `--still <seconds>`, e.g. `node render.mjs --scene end --still 5.9 --out ../renders/check.png`.
+
+Turn the frames into MP4 with ffmpeg:
+
+```bash
+ffmpeg -framerate 30 -i ../renders/end/f_%04d.png -f lavfi -i anullsrc=r=48000:cl=stereo \
+  -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest \
+  -movflags +faststart ../renders/hbz-end.mp4
+```
+
+Needs Node 22 or newer, Edge or Chrome, ffmpeg, and an internet connection for the Google Fonts (Crimson Pro, Inter).
+
+## Still to do
+
+- [ ] 16:9 and 1:1 versions, if needed for YouTube or LinkedIn
+- [ ] Add a website or social media handle to the end screen if HBZ has one
