@@ -3,8 +3,8 @@
 # ---------------------------------------------------------------
 
 # Rendered output: rebuild it or share it via Releases, not Git
-renders/*
-!renders/.gitkeep
+**/renders/*
+!**/renders/.gitkeep
 
 # Automatic backup files (scene.blend1, scene.blend2, ...)
 *.blend[0-9]
